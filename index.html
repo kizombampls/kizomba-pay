@@ -6,7 +6,7 @@ var p=new URLSearchParams(location.search),d=p.get('d'),a=document.getElementByI
 var r=p.get('data');
 if(r){a.style.display='none';var h=document.querySelector('h1'),m=document.getElementById('m'),o={};try{o=JSON.parse(r)}catch(e){}
 if(o.error_code){h.textContent='Payment not completed';m.textContent='No charge was made. Go back to the check-in and try again, or choose Square at the front desk.'}
-else{h.textContent='Payment received ✓';m.textContent='Thank you! Now tap Close below, then open the Kizomba check-in app (swipe up from the bottom of the screen to switch apps) and tap “Yes, I paid”.'}
+else{h.textContent='Payment received ✓';m.textContent='Thank you! Tap Close below. You will land back on the Kizomba check-in screen. A teacher will confirm your pass.'}
 var c=document.createElement('a');c.href='#';c.textContent='Close';c.onclick=function(e){e.preventDefault();window.close();m.textContent+=' (You can close this tab.)'};document.querySelector('div').appendChild(c);return}
 if(!d){document.getElementById('m').textContent='Nothing to pay. Please go back to check-in.';a.style.display='none';return}
 var u='square-commerce-v1://payment/create?data='+encodeURIComponent(d);
