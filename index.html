@@ -11,7 +11,7 @@ var c=document.createElement('a');c.href='#';c.textContent='Close';c.onclick=fun
 if(!d){document.getElementById('m').textContent='Nothing to pay. Please go back to check-in.';a.style.display='none';return}
 var u='square-commerce-v1://payment/create?data='+encodeURIComponent(d);
 try{var o=JSON.parse(d);if(!o||!o.amount_money||!o.callback_url||String(o.callback_url).indexOf('https://')!==0)throw 0}catch(e){document.getElementById('m').textContent='Something looks wrong. Please go back to check-in.';a.style.display='none';return}
-var k='kzpay:'+d,used=0;try{used=Date.now()-(+localStorage.getItem(k)||0)<36e5&&localStorage.getItem(k)}catch(e){}
+var k='kzpay:'+d,used=0;try{used=Date.now()-(+localStorage.getItem(k)||0)<12e4&&localStorage.getItem(k)}catch(e){}
 if(used){document.querySelector('h1').textContent='Already opened';document.getElementById('m').textContent='This payment was already started, so it will not be started twice. Go back to the Kizomba check-in app (swipe up from the bottom of the screen to switch apps).';a.style.display='none';return}
 try{localStorage.setItem(k,String(Date.now()))}catch(e){}
 a.href=u;
