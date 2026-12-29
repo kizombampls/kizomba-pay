@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Opening Square…</title>
+<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#2a0824;color:#fff;font-family:Montserrat,Helvetica,Arial,sans-serif;text-align:center;padding:24px}a{display:inline-block;margin-top:18px;background:#ffb85c;color:#2a0824;font-weight:700;padding:16px 28px;border-radius:999px;text-decoration:none;font-size:20px}</style></head><body><div><h1 style="font-weight:600">Opening Square…</h1><p id="m">Your card payment will open in the Square app.</p><a id="go" href="#">Open Square</a></div>
+<script>
+(function(){
+var p=new URLSearchParams(location.search),d=p.get('d'),a=document.getElementById('go');
+if(!d){document.getElementById('m').textContent='Nothing to pay. Please go back to check-in.';a.style.display='none';return}
+var u='square-commerce-v1://payment/create?data='+encodeURIComponent(d);
+try{var o=JSON.parse(d);if(!o||!o.amount_money||!o.callback_url||String(o.callback_url).indexOf('https://')!==0)throw 0}catch(e){document.getElementById('m').textContent='Something looks wrong. Please go back to check-in.';a.style.display='none';return}
+a.href=u;
+setTimeout(function(){location.href=u},150);
+})();
+</script></body></html>
