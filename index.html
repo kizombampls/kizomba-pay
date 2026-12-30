@@ -1,10 +1,10 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Opening Square…</title>
-<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#2a0824;color:#fff;font-family:Montserrat,Helvetica,Arial,sans-serif;text-align:center;padding:24px}a{display:inline-block;margin-top:18px;background:#ffb85c;color:#2a0824;font-weight:700;padding:16px 28px;border-radius:999px;text-decoration:none;font-size:20px}</style></head><body><div><h1 style="font-weight:600">Opening Square…</h1><p id="m">Your card payment will open in the Square app.</p><a id="go" href="#">Open Square</a></div>
+<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#2a0824;color:#fff;font-family:Montserrat,Helvetica,Arial,sans-serif;text-align:center;padding:24px}a{display:inline-block;margin-top:18px;background:#ffb85c;color:#2a0824;font-weight:700;padding:16px 28px;border-radius:999px;text-decoration:none;font-size:20px}</style></head><body><div><h1 style="font-weight:600">Opening Square…</h1><p id="m">Your card payment will open in the Square app.</p><p id="al" style="font-size:22px;font-weight:700;color:#ffb85c;margin-top:14px">If you see a message, tap “Allow”.</p><a id="go" href="#">Open Square</a></div>
 <script>
 (function(){
 var p=new URLSearchParams(location.search),d=p.get('d'),a=document.getElementById('go');
 var r=p.get('data');
-if(r){a.style.display='none';var h=document.querySelector('h1'),m=document.getElementById('m'),o={};try{o=JSON.parse(r)}catch(e){}
+if(r){document.getElementById('al').style.display='none';a.style.display='none';var h=document.querySelector('h1'),m=document.getElementById('m'),o={};try{o=JSON.parse(r)}catch(e){}
 if(o.error_code){h.textContent='Payment not completed';m.textContent='No charge was made. Go back to the check-in and try again, or choose Square at the front desk.'}
 else{h.textContent='Payment received ✓';m.textContent='Thank you! Tap Close below. You will land back on the Kizomba check-in screen. A teacher will confirm your pass.'}
 var APP='https://claude.ai/artifact/7CVDDL9C3bNJpjhPFC3maQ';
@@ -15,7 +15,7 @@ if(!d){document.getElementById('m').textContent='Nothing to pay. Please go back 
 var u='square-commerce-v1://payment/create?data='+encodeURIComponent(d);
 try{var o=JSON.parse(d);if(!o||!o.amount_money||!o.callback_url||String(o.callback_url).indexOf('https://')!==0)throw 0}catch(e){document.getElementById('m').textContent='Something looks wrong. Please go back to check-in.';a.style.display='none';return}
 var k='kzpay:'+d,used=0;try{used=Date.now()-(+localStorage.getItem(k)||0)<12e4&&localStorage.getItem(k)}catch(e){}
-if(used){document.querySelector('h1').textContent='Already opened';document.getElementById('m').textContent='This payment was already started, so it will not be started twice. Go back to the Kizomba check-in app (swipe up from the bottom of the screen to switch apps).';a.style.display='none';return}
+if(used){document.getElementById('al').style.display='none';document.querySelector('h1').textContent='Already opened';document.getElementById('m').textContent='This payment was already started, so it will not be started twice. Go back to the Kizomba check-in app (swipe up from the bottom of the screen to switch apps).';a.style.display='none';return}
 try{localStorage.setItem(k,String(Date.now()))}catch(e){}
 a.href=u;
 setTimeout(function(){location.href=u},150);
